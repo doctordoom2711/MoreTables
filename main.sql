@@ -1,0 +1,45 @@
+'''
+CREATE TABLE IF NOT EXISTS STUDENTS (
+  ROLL_NO TEXT PRIMARY KEY,
+  NAME TEXT NOT NULL,
+  ADDRESS TEXT,
+  PHONE TEXT,
+  AGE INTEGER
+);
+
+
+INSERT INTO STUDENTS (ROLL_NO, NAME, ADDRESS, PHONE, AGE) VALUES
+  ('1', 'John Doe', '123 Main st', '040311444', 20),
+  ('2', 'will Doe', '321 Main st', '040311444', 20),
+  ('3', 'Mike Doe', '456 Main st', '040311444', 20),
+  ('4', 'Jacob Doe', '654 Main st', '040311444', 10);
+
+  
+
+
+SELECT * FROM STUDENTS; 
+
+SELECT * FROM STUDENTS WHERE AGE = 20 AND ADDRESS = '123 Main st';
+
+SELECT * FROM STUDENTS WHERE AGE = 10 OR ADDRESS = '123 Main st';
+
+SELECT * FROM STUDENTS WHERE AGE = 20 AND (NAME = 'John Doe' OR NAME = 'Mike Doe')
+'''
+
+
+CREATE TABLE IF NOT EXISTS PRODUCTS (
+  PRO_ID TEXT PRIMARY KEY,
+  PRO_NAME TEXT,
+  PRO_PRICE TEXT,
+  PRO_COM TEXT;
+)
+
+INSERT INTO PRODUCTS (PRO_ID, PRO_NAME, PRO_PRICE, PRO_COM) VALUES
+  ('1', 'Laptop', '1000', 'Dell'),
+  ('2', 'Laptop', '1400', 'Macbook'),
+  ('3', 'Laptop', '2000', 'Windows');
+
+
+SELECT pro_name, pro_price FROM PRODUCTS WHERE pro_price =  (SELECT MIN(pro_price) FROM PRODUCTS );
+SELECT pro_name, pro_price FROM PRODUCTS WHERE pro_price =  (SELECT MAX(pro_price) FROM PRODUCTS )
+
